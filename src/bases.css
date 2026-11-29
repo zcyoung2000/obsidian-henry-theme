@@ -1,0 +1,105 @@
+/* Native Obsidian Bases. GoodBases-only .ntn-* selectors are intentionally
+   absent: the vault now uses core table views exclusively. */
+.bases-toolbar {
+  border-bottom: 1px solid var(--henry-border);
+}
+
+.bases-view {
+  width: 100%;
+  max-width: 980px;
+  margin-inline: auto;
+}
+
+.bases-view .bases-thead,
+.bases-view .bases-table-container {
+  width: 100%;
+  margin-inline: auto;
+}
+
+/* Bases uses positioned divs and measures rows for virtualization. Keep its
+   geometry intact; use the native variables for borders and shared surfaces. */
+.bases-view[data-view-type="table"] {
+  --table-border-color: color-mix(in srgb, var(--henry-border) 50%, transparent);
+  --bases-table-border-color: var(--table-border-color);
+  --bases-table-column-border-width: 0px;
+  --bases-table-header-background: var(--henry-code-bg);
+  --bases-table-header-background-hover: var(--background-modifier-hover);
+  --bases-table-header-weight: 600;
+  --bases-table-header-color: var(--text-muted);
+  --bases-table-group-background: var(--background-primary);
+  --bases-table-row-background-hover: color-mix(in srgb, var(--text-accent) 5%, var(--background-primary));
+  --bases-group-heading-value-size: var(--font-ui-small);
+  --bases-group-heading-value-weight: 600;
+  --bases-group-heading-property-size: var(--font-ui-smaller);
+}
+
+.bases-view[data-view-type="table"] .bases-thead {
+  border-radius: 10px 10px 0 0;
+  box-shadow: inset 0 -1px var(--bases-table-border-color);
+}
+
+.bases-view[data-view-type="table"] .bases-table-container {
+  border-radius: 0 0 10px 10px;
+}
+
+.bases-view[data-view-type="table"] .bases-table-header-label {
+  padding-inline: 12px;
+  gap: 7px;
+  font-size: var(--font-ui-smaller);
+}
+
+.bases-view[data-view-type="table"] .bases-table-header-icon {
+  opacity: 0.65;
+}
+
+.bases-view[data-view-type="table"] .bases-table-header-resizer:hover {
+  background: var(--background-modifier-border-hover);
+}
+
+.bases-view[data-view-type="table"] .bases-group-heading {
+  padding-inline: 12px;
+  gap: 8px;
+  background: color-mix(in srgb, var(--henry-code-bg) 65%, var(--background-primary));
+  box-shadow: inset 0 -1px var(--bases-table-border-color);
+}
+
+.bases-view[data-view-type="table"] .bases-group-property {
+  color: var(--text-muted);
+}
+
+.bases-view[data-view-type="table"] .bases-rendered-value {
+  padding-inline: 12px;
+}
+
+.bases-view[data-view-type="table"] .bases-rendered-value .internal-link {
+  --link-decoration: none;
+  --link-decoration-hover: underline;
+  text-decoration: none;
+  text-underline-offset: 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bases-view[data-view-type="table"] .bases-rendered-value .internal-link:hover {
+  text-decoration: underline;
+}
+
+.bases-view[data-view-type="table"] .bases-td[data-property="file.folder"] .bases-rendered-value,
+.bases-view[data-view-type="table"] .bases-rendered-value[data-property-type="date"] {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.bases-view[data-view-type="table"] .bases-rendered-value[data-property-type="date"] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Native Bases may render property values as pills. Keep them grayscale while
+   preserving the value and its interaction. */
+.bases-table .bases-pill,
+.bases-table .multi-select-pill {
+  color: var(--text-muted);
+  background: var(--henry-inline-bg);
+  border: 1px solid var(--henry-border);
+}

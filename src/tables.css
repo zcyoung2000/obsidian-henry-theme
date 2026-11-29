@@ -1,0 +1,44 @@
+/* Native Markdown and Bases tables share the quiet vault palette. */
+body {
+  --table-border-color: var(--henry-border);
+  --table-header-border-color: var(--henry-border);
+  --table-header-background: var(--code-background);
+  --table-header-color: var(--text-normal);
+  --table-header-weight: 600;
+  --table-text-size: var(--font-text-size);
+  --table-row-alt-background: var(--code-background);
+  --table-row-background-hover: var(--background-modifier-hover);
+}
+
+.markdown-rendered table {
+  border-collapse: collapse;
+  border-spacing: 0;
+  margin-block: 0 var(--p-spacing);
+  width: 100%;
+}
+.markdown-rendered table :is(th, td),
+.markdown-source-view.mod-cm6 .cm-table-widget table :is(th, td) {
+  border: 1px solid var(--henry-border);
+  padding: 4px 9px;
+  min-width: 60px;
+  vertical-align: middle;
+  line-height: 1.5;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+.markdown-rendered table th {
+  border-bottom-width: 2px;
+  background: var(--code-background);
+  font-weight: 600;
+  text-align: start;
+}
+.markdown-rendered table tbody tr:nth-child(even) {
+  background: var(--code-background);
+}
+.markdown-rendered table code,
+.markdown-source-view.mod-cm6 .cm-table-widget table code {
+  white-space: normal;
+  padding: .1em .35em;
+  line-height: 1.4;
+  vertical-align: baseline;
+}

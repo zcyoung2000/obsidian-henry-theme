@@ -1,0 +1,83 @@
+/* Neutral prose in both modes. Semantic color is reserved for quotations and
+   callouts; fenced code keeps its syntax palette. Never change app status colors. */
+body.theme-light {
+  --text-normal: #1f2328;
+  --text-muted: #636c76;
+  --text-faint: #6e7781;
+  --henry-border: #d0d7de;
+  --henry-code-bg: #f6f8fa;
+  --henry-inline-bg: #afb8c133;
+  --henry-quote: #0969da;
+}
+
+body.theme-dark {
+  --text-normal: #e6edf3;
+  --text-muted: #8d96a0;
+  --text-faint: #7d8590;
+  --henry-border: #30363d;
+  --henry-code-bg: #161b22;
+  --henry-inline-bg: #6e768166;
+  --henry-quote: #79c0ff;
+}
+
+body {
+  --h-color-theme: var(--text-normal);
+  --h1-color-theme: var(--text-normal);
+  --h2-color-theme: var(--text-normal);
+  --h3-color-theme: var(--text-normal);
+  --h4-color-theme: var(--text-normal);
+  --h5-color-theme: var(--text-normal);
+  --h6-color-theme: var(--text-muted);
+  --h1-color: var(--text-normal);
+  --h2-color: var(--text-normal);
+  --h3-color: var(--text-normal);
+  --h4-color: var(--text-normal);
+  --h5-color: var(--text-normal);
+  --h6-color: var(--text-muted);
+  --bold-color: inherit;
+  --italic-color: inherit;
+  --link-color: var(--text-normal);
+  --link-color-hover: var(--text-normal);
+  --link-unresolved-color: var(--text-muted);
+  --link-external-color: var(--text-normal);
+  --link-external-color-hover: var(--text-normal);
+  --link-decoration: underline;
+  --link-decoration-hover: underline;
+  --link-external-decoration: underline;
+  --link-external-decoration-hover: underline;
+  --tag-color: var(--text-muted);
+  --tag-color-hover: var(--text-normal);
+  --tag-background: var(--henry-inline-bg);
+  --tag-background-hover: var(--background-modifier-hover);
+  --list-marker-color: var(--text-normal);
+  --list-marker-color-hover: var(--text-normal);
+  --blockquote-color: var(--text-muted);
+  --blockquote-border-color: var(--henry-quote);
+  --blockquote-border-thickness: 3px;
+  --inline-code-background: var(--henry-inline-bg);
+}
+
+.markdown-rendered a,
+.markdown-source-view.mod-cm6 .cm-link,
+.markdown-source-view.mod-cm6 .cm-hmd-internal-link {
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+.markdown-rendered cite,
+.markdown-source-view.mod-cm6 cite {
+  color: var(--henry-quote);
+}
+
+/* Quote/cite aliases retain Obsidian's semantic callout treatment. */
+.callout[data-callout="quote"],
+.callout[data-callout="cite"] {
+  --callout-color: 9, 105, 218;
+}
+.theme-dark .callout[data-callout="quote"],
+.theme-dark .callout[data-callout="cite"] {
+  --callout-color: 121, 192, 255;
+}
+body .callout {
+  border-inline-start-color: rgb(var(--callout-color));
+}

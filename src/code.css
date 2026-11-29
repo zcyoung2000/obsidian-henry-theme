@@ -1,0 +1,65 @@
+body {
+  --code-size: 85%;
+  --code-background: var(--henry-code-bg);
+  --code-normal: var(--text-normal);
+  --code-radius: 6px;
+}
+
+.markdown-rendered :not(pre) > code,
+.markdown-source-view.mod-cm6 .cm-inline-code:not(.cm-formatting) {
+  background: var(--henry-inline-bg);
+  border-radius: 6px;
+  color: var(--text-normal);
+  font-family: var(--font-monospace);
+  font-size: var(--code-size);
+  padding: .12em .35em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  overflow-wrap: anywhere;
+}
+.markdown-source-view.mod-cm6 .cm-inline-code.cm-formatting {
+  color: var(--text-faint);
+}
+
+.markdown-rendered pre {
+  background: var(--code-background);
+  border-radius: var(--code-radius);
+  padding: 16px;
+  margin-block: 0 var(--p-spacing);
+  overflow: auto;
+}
+.markdown-rendered pre code {
+  font-family: var(--font-monospace);
+  font-size: var(--code-size);
+  line-height: 1.45;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.markdown-source-view.mod-cm6 .cm-editor .cm-line.HyperMD-codeblock {
+  font-family: var(--font-monospace);
+  font-size: var(--code-size);
+  line-height: 1.45;
+  /* Shiki 0.8 applies paragraph margins to EVERY line. Keep fenced code compact. */
+  margin-block: 0;
+}
+.markdown-source-view.mod-cm6 .HyperMD-codeblock-begin {
+  border-start-start-radius: var(--code-radius);
+  border-start-end-radius: var(--code-radius);
+}
+.markdown-source-view.mod-cm6 .HyperMD-codeblock-end {
+  border-end-start-radius: var(--code-radius);
+  border-end-end-radius: var(--code-radius);
+}
+
+/* Existing H4/code wrapping fix, extended to all heading levels. */
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6):has(code),
+.markdown-source-view.mod-cm6 .HyperMD-header:has(.cm-inline-code) {
+  line-height: 1.6;
+}
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6) code,
+.markdown-source-view.mod-cm6 .HyperMD-header .cm-inline-code {
+  padding-block: .04em;
+  line-height: inherit;
+  vertical-align: baseline;
+}

@@ -1,60 +1,38 @@
-# Obsidian GitHub Theme
+# Henry Theme
 
-![Promo](/imgs/promo.png)
-![](https://img.shields.io/badge/downloads-202k%2B-7ee787?style=for-the-badge&labelColor=21262d)
-[![](https://img.shields.io/badge/Obsidian%20October%202022-Runner%20Up-7b6cd9?style=for-the-badge&logo=obsidian&labelColor=21262d)](https://obsidian.md/blog/2022-obsidian-october-winners/#New%20theme)
-
-## Preview
-
-<details>
-<summary> Screenshots </summary>
-<p>
-
-![Screenshot-1](/imgs/screenshots/note.png)
-
-![Screenshot-2](/imgs/screenshots/note-2.png)
-
-![Screenshot-3](/imgs/screenshots/command-palette.png)
-
-![Kanban](/imgs/screenshots/kanban-plugin.png)
-
-</p>
-</details>
+A personal Obsidian theme based on [GitHub Theme](https://github.com/krios2146/obsidian-theme-github) 1.1.7, with quieter neutral typography, consistent Reading / Live Preview rendering, integrated vault CSS, and no Style Settings dependency.
 
 ## Features
 
-- [Kanban](https://github.com/obsidian-community/obsidian-kanban) board has been styled to look like a GitHub Projects
-- Callouts in GitHub style
-- Inline code blocks in GitHub style
-- Obsidian UI buttons in GitHub style
+- Live Preview typography is the baseline. Reading view follows Obsidian's text-size setting and matches paragraph, heading, list, quote, code and table rhythm.
+- Dark and light headings use the text palette; links use underlines rather than saturated colors. Cite and callouts retain semantic color. Code keeps its syntax palette.
+- Integrates the previous `github.css` table, image alignment/hold-to-enlarge, Mermaid fit-and-hold-to-zoom, and heading inline-code fixes.
+- Styles native Obsidian Bases tables with a centered layout, rounded headers, subtle horizontal separators, hover feedback and muted metadata; no GoodBases dependency.
+- Keeps GitHub-style callouts, inline code, Obsidian controls, kanban styles and colorblind palettes.
 
-## Theme Settings
+CSS can only replace styling. Shiki Highlighter, Mousewheel Image Zoom, CJK Emphasis Fix and Mermaid View still provide behavior and are not replaced by the theme. Style Settings and GoodBases are not required.
 
-Theme settings can be find in the [Style Settings](https://github.com/obsidian-community/obsidian-style-settings) plugin.
+## Local development
 
-Current settings include:
+```sh
+npm install
+npm run check
+OBSIDIAN_VAULT="/path/to/vault" npm run install:local
+```
 
-- Header colors
-- On/Off kanban styles
-- On/Off callout styles
-- Colorblind colorscheme variants
+The source CSS is in `src/`. `theme.css` is generated. Keep `LICENSE` and `UPSTREAM-NOTICES.md` with redistributed copies.
 
-## How to Install
+Upstream source snapshot: commit `0ec83a88de1161ed0311f76b2e962b6a233121da`, stored at `src/upstream.css`.
 
-Available on the Obsidian theme store.
+## Install manually
 
-<details>
-<summary> Manually </summary>
-<p>
+1. Download `theme.css` and `manifest.json` from this repository.
+2. Create a `Henry` folder under your vault's `.obsidian/themes/` directory.
+3. Place both files in that folder.
+4. In Obsidian, open **Settings → Appearance → Themes** and select **Henry**.
 
-1. Download `theme.css` and `manifest.json` files from latest [release](https://github.com/krios2146/obsidian-github/releases/)
-2. Go to **/your_vault/.obsidian/themes/** and create folder for theme files
-3. Paste downloaded theme files into created folder
-4. In Obsidian go to Settings -> Appearance -> Themes -> select GitHub Theme in dropdown menu
+Henry is a personal derivative and is not currently listed in the Obsidian community theme store.
 
-</p>
-</details>
+## Attribution
 
-## Contributing
-
-Feel free to open [issue](https://github.com/krios2146/obsidian-github/issues) or [pull request](https://github.com/krios2146/obsidian-github/pulls) on GitHub. I will be glad to work on it.
+The upstream documentation is preserved in [docs/UPSTREAM-README.md](docs/UPSTREAM-README.md) for reference. Its screenshots and installation instructions describe the original GitHub Theme. See [UPSTREAM-NOTICES.md](UPSTREAM-NOTICES.md) and [LICENSE](LICENSE) for attribution and licensing.

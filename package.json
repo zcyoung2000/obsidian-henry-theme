@@ -1,0 +1,16 @@
+{
+  "name": "obsidian-henry-theme",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A quiet GitHub-derived Obsidian theme with consistent Live Preview and Reading typography.",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/theme.test.mjs",
+    "check": "npm run build && npm test && node scripts/release-check.mjs",
+    "install:local": "node scripts/install-local.mjs"
+  },
+  "devDependencies": {
+    "postcss": "^8.5.6"
+  }
+}

@@ -1,0 +1,185 @@
+/* Integrated image alignment, press-to-enlarge, and Mermaid styles from Henry's github.css. */
+/* === Images === */
+.markdown-preview-view img,
+.markdown-rendered img {
+    max-width: 100%;
+    border-style: none;
+    box-sizing: content-box;
+    background-color: transparent;
+}
+
+/* Image click to zoom */
+@media (hover: hover) {
+    .image-embed.is-loaded img,
+    .markdown-preview-view .internal-embed:not(:has(> img)) img {
+        line-height: 0;
+        background-color: transparent;
+    }
+
+    :is(.markdown-rendered, .markdown-source-view) .image-embed img {
+        max-width: 100%;
+        cursor: zoom-in;
+    }
+
+    :is(.markdown-rendered, .markdown-source-view) .image-embed img:active {
+        background-color: var(--background-primary);
+        padding: 10px;
+        border: 0px;
+    }
+
+    :is(.markdown-rendered, .markdown-source-view) .image-embed img:active {
+        aspect-ratio: unset;
+        cursor: zoom-out;
+        display: block;
+        z-index: 200;
+        position: fixed;
+        max-height: calc(100% + 1px);
+        max-width: 100%;
+        height: calc(100% + 1px);
+        width: 100%;
+        object-fit: contain;
+        margin: -0.5px auto 0;
+        text-align: center;
+        padding: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+    }
+
+    :is(.markdown-rendered, .markdown-source-view) .image-embed img:active::after {
+        background-color: var(--background-primary);
+        opacity: 1;
+        content: " ";
+        height: calc(100% + 1px);
+        width: 100%;
+        position: fixed;
+        left: 0;
+        right: 1px;
+        z-index: 0;
+    }
+
+    :is(.markdown-rendered, .markdown-source-view) .image-embed img:active img {
+        aspect-ratio: unset;
+        top: 50%;
+        z-index: 99;
+        transform: translateY(-50%);
+        padding: 0;
+        margin: 0 auto;
+        width: calc(100% - 20px);
+        max-height: 95vh;
+        object-fit: contain;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        position: absolute;
+        opacity: 1;
+        outline: unset;
+        outline-offset: 0px;
+        border-radius: 0;
+    }
+}
+
+/* Canvas interactions and community-theme screenshots use their native behavior. */
+
+/* === Image Alignment === */
+.markdown-preview-view .image-embed[src*="#flex"] {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.markdown-preview-view .image-embed[src*="#center"] {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    width: 50%;
+}
+
+.markdown-preview-view .image-embed[src*="#left"] {
+    display: block;
+    margin-left: 0;
+    margin-right: auto;
+    width: 50%;
+}
+
+.markdown-preview-view .image-embed[src*="#wright"],
+.markdown-preview-view .image-embed[src*="#right"] {
+    display: block;
+    margin-left: auto;
+    margin-right: 0;
+    width: 50%;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .image-embed[src$="center"] {
+    display: block;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    width: 50%;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .image-embed[src$="flex"] {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .image-embed[src$="left"] {
+    display: block;
+    margin-left: 0 !important;
+    margin-right: auto !important;
+    width: 50%;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .image-embed[src$="right"] {
+    display: block;
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    width: 50%;
+}
+
+/* === Mermaid Diagrams: fit view + click to zoom === */
+
+/* Default: fit container width */
+.markdown-rendered .mermaid {
+    overflow: visible !important;
+    text-align: center;
+}
+
+.markdown-rendered .mermaid svg {
+    max-width: 100% !important;
+    height: auto !important;
+    display: block;
+    margin: 0 auto;
+    cursor: zoom-in;
+}
+
+/* Zoom on click-hold (same mechanism as image zoom) */
+.markdown-rendered .mermaid svg:active {
+    position: fixed;
+    z-index: 200;
+    inset: 0;
+    max-width: none !important;
+    max-height: none !important;
+    width: 95vw !important;
+    height: 95vh !important;
+    object-fit: contain;
+    margin: auto;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--background-primary);
+    cursor: zoom-out;
+}
+
+.markdown-rendered .mermaid svg:active::after {
+    background-color: var(--background-primary);
+    opacity: 1;
+    content: " ";
+    height: calc(100% + 1px);
+    width: 100%;
+    position: fixed;
+    left: 0;
+    right: 1px;
+    z-index: 0;
+}
