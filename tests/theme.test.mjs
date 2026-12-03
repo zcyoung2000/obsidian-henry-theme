@@ -34,3 +34,22 @@ test('ordinary note tables use native shared table rules', () => {
     if (r.selector.includes('table')) assert.doesNotMatch(r.selector, /ntn-table|ntn-root/);
   });
 });
+
+test('GitHub-style table stripes paint alternating cell backgrounds in both views', () => {
+  const tables = readFileSync(new URL('../src/tables.css', import.meta.url), 'utf8');
+  const ast = postcss.parse(tables);
+  const rules = new Map();
+  ast.walkRules(rule => {
+    const background = rule.nodes?.find(node => node.type === 'decl' && node.prop === 'background-color');
+    if (background) {
+      for (const selector of rule.selector.split(',').map(value => value.trim())) {
+        rules.set(selector, background.value);
+      }
+    }
+  });
+
+  assert.equal(rules.get('.markdown-rendered table tbody tr:nth-child(odd) > td'), 'var(--background-primary)');
+  assert.equal(rules.get('.markdown-rendered table tbody tr:nth-child(even) > td'), 'var(--henry-code-bg)');
+  assert.equal(rules.get('.markdown-source-view.mod-cm6 .cm-table-widget table tbody tr:nth-child(odd) > td'), 'var(--background-primary)');
+  assert.equal(rules.get('.markdown-source-view.mod-cm6 .cm-table-widget table tbody tr:nth-child(even) > td'), 'var(--henry-code-bg)');
+});

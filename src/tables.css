@@ -32,8 +32,13 @@ body {
   font-weight: 600;
   text-align: start;
 }
-.markdown-rendered table tbody tr:nth-child(even) {
-  background: var(--code-background);
+.markdown-rendered table tbody tr:nth-child(odd) > td,
+.markdown-source-view.mod-cm6 .cm-table-widget table tbody tr:nth-child(odd) > td {
+  background-color: var(--background-primary);
+}
+.markdown-rendered table tbody tr:nth-child(even) > td,
+.markdown-source-view.mod-cm6 .cm-table-widget table tbody tr:nth-child(even) > td {
+  background-color: var(--henry-code-bg);
 }
 .markdown-rendered table code,
 .markdown-source-view.mod-cm6 .cm-table-widget table code {
